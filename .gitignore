@@ -1,0 +1,17 @@
+# Maven
+target/
+*.war
+*.jar
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Logs Tomcat
+*.log
+hs_err_pid*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
