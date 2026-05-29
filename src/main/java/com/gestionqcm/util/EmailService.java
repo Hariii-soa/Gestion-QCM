@@ -29,12 +29,12 @@ public class EmailService {
             String mention = note >= 8 ? "Excellent" : note >= 5 ? "Passable" : "Insuffisant";
 
             String contenu = "Bonjour " + nomEtudiant + ",\n\n"
-                    + "Voici votre procès verbal d'examen QCM "
+                    + "Voici votre procès verbal d'examen QCM fait aujourd'hui "
                     + "pour l'année universitaire " + anneeUniv + " :\n\n"
                     + "   Note obtenue : " + note + " / " + total + "\n"
-                    + "   Mention      : " + mention + "\n\n"
-                    + "Cordialement,\n"
-                    + "Le système de Gestion des Questionnaires";
+                    + "   Mention que vous avez obtenu    : " + mention + "\n\n"
+                    + "Cordialement, on vous souhaite de toujours continuer votre efforts et votre passion dans votre travail\n"
+                    + "Le système de Gestion des Questionnaires de l'Universite";
 
             Message message = new MimeMessage(session);
             message.setFrom(new InternetAddress(EXPEDITEUR));

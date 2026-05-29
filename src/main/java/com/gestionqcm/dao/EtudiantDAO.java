@@ -6,6 +6,8 @@ import com.gestionqcm.util.DBConnection;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class EtudiantDAO {
 
@@ -65,6 +67,20 @@ public class EtudiantDAO {
             ps.setString(1, numEtudiant);
             ps.executeUpdate();
         }
+    }
+
+    // Effectif par niveau
+    public Map<String, Integer> effectifParNiveau() throws SQLException {
+        Map<String, Integer> map = new LinkedHashMap<>();
+        String sql = "SELECT niveau, COUNT(*) AS effectif FROM ETUDIANT GROUP BY niveau ORDER BY niveau";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                map.put(rs.getString("niveau"), rs.getInt("effectif"));
+            }
+        }
+        return map;
     }
 
     // Rechercher par numéro ou nom (LIKE)

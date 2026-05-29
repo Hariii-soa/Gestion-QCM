@@ -1,63 +1,92 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ page import="com.gestionqcm.model.Etudiant" %>
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>${empty etudiant ? 'Ajouter' : 'Modifier'} un étudiant</title>
+    <title>Étudiant - Formulaire</title>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
-<body class="bg-light">
-<div class="container mt-4" style="max-width: 600px;">
+<body>
+<div class="page-center">
+<div class="container-sm">
 
-    <h2>${empty etudiant ? '➕ Ajouter' : '✏️ Modifier'} un étudiant</h2>
+    <%
+        Etudiant e = (Etudiant) request.getAttribute("etudiant");
+        boolean isEdit = (e != null);
+    %>
 
-    <form action="${pageContext.request.contextPath}/etudiants" method="post" class="card p-4 mt-3 bg-white">
-        <input type="hidden" name="action"
-               value="${empty etudiant ? 'ajouter' : 'modifier'}">
+    <h3>
+        <% if (isEdit) { %>
+            <i class="bi bi-pencil-square"></i> Modifier l'étudiant
+        <% } else { %>
+            <i class="bi bi-person-plus-fill"></i> Ajouter un étudiant
+        <% } %>
+    </h3>
 
-        <div class="mb-3">
-            <label class="form-label">Numéro étudiant</label>
-            <input type="text" name="numEtudiant" class="form-control"
-                   value="${etudiant.numEtudiant}"
-                   ${not empty etudiant ? 'readonly' : ''} required>
-        </div>
+    <div class="card p-4">
+        <form action="${pageContext.request.contextPath}/etudiants" method="post">
+            <input type="hidden" name="action"
+                   value="<%= isEdit ? "modifier" : "ajouter" %>">
 
-        <div class="mb-3">
-            <label class="form-label">Nom</label>
-            <input type="text" name="nom" class="form-control"
-                   value="${etudiant.nom}" required>
-        </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Numéro étudiant</label>
+                <input type="text" name="numEtudiant" class="form-control"
+                       value="<%= isEdit ? e.getNumEtudiant() : "" %>"
+                       placeholder="Ex : ETU-2024-001"
+                       <%= isEdit ? "readonly" : "required" %>>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Nom</label>
+                <input type="text" name="nom" class="form-control"
+                       value="<%= isEdit ? e.getNom() : "" %>"
+                       placeholder="Ex : RAKOTO"
+                       required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Prénoms</label>
+                <input type="text" name="prenoms" class="form-control"
+                       value="<%= isEdit ? e.getPrenoms() : "" %>"
+                       placeholder="Ex : Jean Pierre"
+                       required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Niveau</label>
+                <select name="niveau" class="form-select">
+                    <% String[] niveaux = {"L1","L2","L3","M1","M2"};
+                       for (String niv : niveaux) {
+                           String sel = isEdit && niv.equals(e.getNiveau()) ? "selected" : "";
+                    %>
+                        <option value="<%= niv %>" <%= sel %>><%= niv %></option>
+                    <% } %>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" name="adrEmail" class="form-control"
+                       value="<%= isEdit ? e.getAdrEmail() : "" %>"
+                       placeholder="Ex : jean.rakoto@gmail.com"
+                       required>
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Prénoms</label>
-            <input type="text" name="prenoms" class="form-control"
-                   value="${etudiant.prenoms}">
-        </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">
+                    <i class="bi bi-floppy-fill"></i> Enregistrer
+                </button>
+                <a href="${pageContext.request.contextPath}/etudiants"
+                   class="btn btn-secondary flex-fill">
+                    <i class="bi bi-x-circle-fill"></i> Annuler
+                </a>
+            </div>
+        </form>
+    </div>
 
-        <div class="mb-3">
-            <label class="form-label">Niveau</label>
-            <select name="niveau" class="form-select" required>
-                <c:forEach var="n" items="${['L1','L2','L3','M1','M2']}">
-                    <option value="${n}"
-                        ${etudiant.niveau == n ? 'selected' : ''}>${n}</option>
-                </c:forEach>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" name="adrEmail" class="form-control"
-                   value="${etudiant.adrEmail}">
-        </div>
-
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">💾 Enregistrer</button>
-            <a href="${pageContext.request.contextPath}/etudiants" class="btn btn-secondary">Annuler</a>
-        </div>
-    </form>
-
+</div>
 </div>
 </body>
 </html>

@@ -15,7 +15,7 @@ import java.util.List;
 @WebServlet("/etudiants")
 public class EtudiantServlet extends HttpServlet {
 
-    private EtudiantDAO dao = new EtudiantDAO();
+    private final EtudiantDAO dao = new EtudiantDAO();
 
     // Afficher la liste
     @Override
@@ -48,12 +48,14 @@ public class EtudiantServlet extends HttpServlet {
                     List<Etudiant> resultats = dao.rechercher(motCle);
                     req.setAttribute("etudiants", resultats);
                     req.setAttribute("recherche", motCle);
+                    req.setAttribute("effectifs", dao.effectifParNiveau());
                     req.getRequestDispatcher("/jsp/etudiants.jsp")
                             .forward(req, resp);
                 }
                 default -> {
                     List<Etudiant> liste = dao.listerTous();
                     req.setAttribute("etudiants", liste);
+                    req.setAttribute("effectifs", dao.effectifParNiveau());
                     req.getRequestDispatcher("/jsp/etudiants.jsp")
                             .forward(req, resp);
                 }
